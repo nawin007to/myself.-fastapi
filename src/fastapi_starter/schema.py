@@ -18,6 +18,12 @@ class EmployeeUppdate(SQLModel):
 class EmployeeResponse(EmployeeBase):
     id: int
 
+class EmployeeSkillResponse(SQLModel):
+    employee_id: int
+    name: str
+    position: str
+    skill: str
+
 class EmployeeUppdate1(SQLModel):
     name : str
     age : int
