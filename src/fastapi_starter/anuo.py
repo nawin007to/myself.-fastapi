@@ -1,5 +1,5 @@
 """Authentication routes for username/password login and JWT sessions."""
-
+# เป็นไลบาลี่ของไพทอน
 import os
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
@@ -145,6 +145,17 @@ def get_current_user(
     if user is None:
         raise unauthorized()
     return user
+
+
+def require_admin(
+    current_user: Annotated[User, Depends(get_current_user)],
+) -> User:
+    if current_user.role.lower() != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin role is required",
+        )
+    return current_user
 
 
 @router.get("/me", response_model=UserPublic)

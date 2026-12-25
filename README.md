@@ -45,3 +45,11 @@ Passwords in the `user` table must be Argon2 hashes. If the table already exists
 ```sql
 ALTER TABLE `user` MODIFY COLUMN password_hash VARCHAR(255) NOT NULL;
 ```
+
+## Authorization
+
+All `/Employee` routes require a bearer token. Any signed-in user can read employee data. Only users with `role = 'admin'` can create, update, or delete employee records. Promote an account to admin in MySQL with:
+
+```sql
+UPDATE `user` SET role = 'admin' WHERE username = 'your_username';
+```
